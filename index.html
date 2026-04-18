@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Shilpee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { background: #fff0f5; text-align: center; font-family: sans-serif; padding: 20px; }
+        .age-timer { background: #ff4d94; color: white; padding: 20px; border-radius: 15px; margin: 20px 0; font-size: 1.2rem; line-height: 2; }
+        .photos img { width: 90%; max-width: 300px; border-radius: 10px; margin: 10px; border: 5px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .wish-form { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        input, textarea { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #ff4d94; color: white; border: none; padding: 15px 30px; border-radius: 5px; cursor: pointer; width: 95%; }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Birthday Shilpee! 🎂</h1>
+    <p>19 April 2000 se ab tak ka safar:</p>
+
+    <div class="age-timer" id="timer">Counting...</div>
+
+    <div class="photos">
+        <img src="Screenshot_20260416-220547_Instagram~2.jpg">
+        <img src="Screenshot_20260416-220514_Instagram.jpg">
+    </div>
+
+    <div class="wish-form">
+        <h3>Shilpee ko wish karein</h3>
+        <form action="https://formsubmit.co/manjeetttsinghchauhan@gmail.com" method="POST">
+            <input type="text" name="name" placeholder="Aapka Naam" required>
+            <textarea name="message" placeholder="Aapka Birthday Message" required></textarea>
+            <button type="submit">Email Pe Wish Bhejein</button>
+        </form>
+    </div>
+
+    <script>
+        function updateAge() {
+            const birthDate = new Date("April 19, 2000 00:00:00");
+            const now = new Date();
+            const diff = now - birthDate;
+
+            const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const mins = Math.floor(diff / (1000 * 60));
+            const secs = Math.floor(diff / 1000);
+
+            document.getElementById("timer").innerHTML = 
+                years + " Saal <br>" + 
+                days + " Din <br>" + 
+                hours + " Ghante <br>" + 
+                mins + " Minutes <br>" + 
+                secs + " Seconds";
+        }
+        setInterval(updateAge, 1000);
+    </script>
+</body>
+</html>
